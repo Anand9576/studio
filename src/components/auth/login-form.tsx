@@ -8,8 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import Image from "next/image";
 import { login } from "@/app/actions";
 import { useFormState, useFormStatus } from 'react-dom';
@@ -38,20 +36,9 @@ export default function LoginForm() {
             className="mx-auto mb-4 h-auto w-auto"
           />
           <CardTitle className="text-2xl">Login</CardTitle>
-          <CardDescription>Enter your credentials to access the dashboard.</CardDescription>
+          <CardDescription>Click the button below to access the dashboard.</CardDescription>
         </CardHeader>
         <form action={formAction}>
-            <CardContent className="grid gap-4">
-            <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" placeholder="manager@farm.com" required defaultValue="manager@farm.com" />
-            </div>
-            <div className="grid gap-2">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" name="password" type="password" required defaultValue="password" />
-            </div>
-            {state?.error && <p className="text-sm font-medium text-destructive">{state.error}</p>}
-            </CardContent>
             <CardContent>
                  <LoginButton />
             </CardContent>
