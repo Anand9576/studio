@@ -10,13 +10,13 @@ import {
 } from "@/components/ui/card";
 import Image from "next/image";
 import { login } from "@/app/actions";
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 
 export default function LoginForm() {
     const router = useRouter();
-    const [state, formAction] = useFormState(login, undefined);
+    const [state, formAction] = useActionState(login, undefined);
 
     useEffect(() => {
         if (state?.success) {
