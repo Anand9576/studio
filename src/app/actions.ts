@@ -8,7 +8,7 @@ type State = {
     error?: string;
 } | undefined;
 
-export async function login(prevState: State, formData: FormData): Promise<State> {
+export async function login(prevState: State, formData: FormData) {
     // Mock authentication by directly setting the session cookie
     const session = { user: { email: 'manager@farm.com', name: 'Farm Manager' } };
     // In a real app, you'd use a library like 'jose' to create a JWT
@@ -18,7 +18,7 @@ export async function login(prevState: State, formData: FormData): Promise<State
         maxAge: 60 * 60 * 24 * 7, // One week
         path: '/',
     });
-    return { success: true };
+    redirect('/');
 }
 
 export async function logout() {

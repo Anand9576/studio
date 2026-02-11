@@ -11,18 +11,10 @@ import {
 import Image from "next/image";
 import { login } from "@/app/actions";
 import { useFormStatus } from 'react-dom';
-import { useRouter } from 'next/navigation';
-import { useEffect, useActionState } from 'react';
+import { useActionState } from 'react';
 
 export default function LoginForm() {
-    const router = useRouter();
     const [state, formAction] = useActionState(login, undefined);
-
-    useEffect(() => {
-        if (state?.success) {
-            router.push('/');
-        }
-    }, [state, router]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
