@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Header from "@/components/dashboard/header";
 import HerdSnapshot from "@/components/dashboard/herd-snapshot";
@@ -9,6 +11,13 @@ import ThermalAnalysis from "@/components/dashboard/thermal-analysis";
 import StaffSummary from "@/components/dashboard/staff-summary";
 
 export default function DashboardPage() {
+  const cookieStore = cookies();
+  const session = cookieStore.get("session");
+
+  if (!session) {
+    redirect("/login");
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Header />

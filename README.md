@@ -1,4 +1,6 @@
-# Firebase Studio
+# Cattle Health
+
+IoT Platform
 
 This is a NextJS starter in Firebase Studio.
 

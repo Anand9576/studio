@@ -1,5 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { logout } from "@/app/actions";
+import { LogOut } from "lucide-react";
 
 export default function Header() {
   return (
@@ -24,6 +27,12 @@ export default function Header() {
         </div>
         <div>Lemgo, Germany</div>
         <Badge variant="outline">Admin (Farm Manager)</Badge>
+        <form action={logout}>
+          <Button variant="outline" size="icon" type="submit">
+              <LogOut className="h-4 w-4" />
+              <span className="sr-only">Logout</span>
+          </Button>
+        </form>
       </div>
     </header>
   );
